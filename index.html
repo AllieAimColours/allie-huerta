@@ -242,16 +242,17 @@ nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink
 
 <style>
 #story{padding:var(--sec) 0}
-.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px}
+.story{display:grid;grid-template-columns:1fr;gap:24px 56px;align-items:start}.story-head{grid-column:1/-1}
+@media(min-width:704px){.story{grid-template-columns:1fr 1fr}.story-text{padding-top:15px}}
 .story h2{font-size:var(--fs-h2)}
 .story p{color:#ddd7ee;font-size:var(--fs-m);margin:0 0 18px}
-.tl{margin-top:10px}
+.tl{margin-top:0}
 .tl div{display:grid;grid-template-columns:90px 1fr;gap:16px;border-top:1px solid var(--line);padding:14px 0}
 .tl b{font-weight:500;color:var(--vio)}
 </style>
 <section id="story">
 <div class="wrap story">
-<div><span class="lab rv">Story</span><h2 class="rv">My journey.</h2>
+<div class="story-head"><span class="lab rv">Story</span><h2 class="rv">My journey.</h2></div>
 <div class="tl rv">
 <div><b>2011</b><span>Exchange student at McGill</span></div>
 <div><b>2013</b><span>Emerging Leaders in the Americas scholar</span></div>
@@ -261,8 +262,8 @@ nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink
 <div><b>2020</b><span>Founded Aim Colours</span></div>
 <div><b>2021</b><span>PhD in Chemistry, McGill: greener routes to pharmaceutical and cosmetic building blocks</span></div>
 <div><b>2026</b><span>Shipped Stars Lab and the grant PM engine</span></div>
-</div></div>
-<div>
+</div>
+<div class="story-text">
 <p class="rv">I fell for chemistry through cosmetics, the science of colour on skin. That curiosity carried me to a PhD at McGill, where I learned that a scientific paper rarely has the impact on society I longed for. So I became a founder.</p>
 <p class="rv">I bring all of me into what I build: science, engineering, art and philosophy. Under it all is a simple belief that people want to feel seen, whether through a colour that shifts with their mood or a poem that names what they feel. That integration is where my best work comes from.</p>
 <p class="rv" style="margin:36px 0 0 14px"><a class="studio-btn" href="studio.html">Meet the other side of me →<i aria-hidden="true" style="--s:16px;left:-20px;top:-12px"></i><i class="dot" aria-hidden="true" style="--s:3px;left:4px;top:-20px"></i><i class="dot" aria-hidden="true" style="--s:2px;left:-24px;top:20px"></i><i aria-hidden="true" style="--s:9px;right:-16px;bottom:-9px"></i><i class="dot" aria-hidden="true" style="--s:3px;right:-30px;bottom:14px"></i><i class="dot" aria-hidden="true" style="--s:2px;right:24px;bottom:-16px"></i></a></p>
