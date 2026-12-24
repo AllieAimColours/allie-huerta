@@ -303,7 +303,7 @@ function show(t, b) {
   const h = document.getElementById('rt'), body = document.getElementById('rb');
   h.textContent = t;
   body.textContent = '';
-  b.split('\n').forEach(l => { const s = document.createElement('span'); s.textContent = l + '\n'; if (/^Act (One|Two|Three)$/.test(l) || l === 'What my AI thinks of me') s.style.color = 'var(--pink)'; if (l === 'What my AI thinks of me') { s.style.fontSize = 'var(--fs-h3)'; s.style.lineHeight = '1.2'; } body.append(s); });
+  b.split('\n').forEach(l => { const s = document.createElement('span'); s.textContent = l + '\n'; if (/^Act (One|Two|Three)$/.test(l) || l === 'What my AI thinks of me') s.style.color = 'var(--pink)'; if (l === 'What my AI thinks of me') { s.textContent = l; s.style.display = 'block'; s.style.marginBottom = getComputedStyle(body).lineHeight; s.style.fontSize = 'var(--fs-h3)'; s.style.lineHeight = getComputedStyle(h).lineHeight; } body.append(s); });
   document.getElementById('cnav').hidden = true;
   if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
 }
