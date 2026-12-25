@@ -623,5 +623,20 @@ nav.top div.menu a:last-child{border-bottom:0}nav.top div.menu a[href="index.htm
   d.addEventListener('close', () => v.pause());
 })();
 </script>
+<script>
+// The butterfly cursor works from its top-left tip or its middle: if the tip misses, try under the body.
+(() => {
+  const q = 'a[href],button,summary';
+  let down = null;
+  addEventListener('pointerdown', e => { down = e.pointerType === 'mouse' ? [e.clientX, e.clientY] : null; }, true);
+  addEventListener('click', e => {
+    if (!down || !e.isTrusted || !e.detail || e.button || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || e.target.closest(q + ',input,label,video')) return;
+    for (const [dx, dy] of [[8, 7], [16, 14], [20, 18]]) {
+      const hit = document.elementFromPoint(e.clientX + dx, e.clientY + dy)?.closest(q);
+      if (hit) { e.preventDefault(); e.stopImmediatePropagation(); hit.click(); return; }
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
