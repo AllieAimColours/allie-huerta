@@ -29,7 +29,7 @@ a{color:var(--ink)}
 #map h2,#map .lab,#beyond h2,#beyond .lab,#studio h2,#studio .lab{color:var(--pink)}
 .gohome{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--line);text-decoration:none}.gohome:hover{border-color:var(--pink);color:var(--pink)}
 </style>
-<style>main p,main li,main .lab{text-shadow:0 0 4px var(--bg),0 0 10px var(--bg),0 0 18px var(--bg)}</style><style>nav.top .secs a[href="index.html"],#think .finale h3{color:var(--pink)}a.gohome:hover,a.gohome:focus-visible,a.gohome:active{border-color:var(--aqua);color:var(--aqua);background:rgba(127,208,216,.14);text-shadow:none}</style><style>#think .both h3{color:var(--pink)}#think p.punch span+span{color:var(--ink)}</style><style>:root{--soft:var(--ink)}main .hero h1+p,main .shero h1+p{color:#b8b0d4}</style><style>#think p.punch{font:300 var(--fs-l)/1.7 Inter,sans-serif;max-width:720px;margin:16px auto 9vh}#think p.punch span+span{margin-top:0}</style><style>#think p.punch span{font:inherit}</style><style>@media(max-width:600px){nav.top b img{width:128px;height:auto}}</style></head>
+<style>main p,main li,main .lab{text-shadow:0 0 4px var(--bg),0 0 10px var(--bg),0 0 18px var(--bg)}</style><style>nav.top .secs a[href="index.html"],#think .finale h3{color:var(--pink)}a.gohome:hover,a.gohome:focus-visible,a.gohome:active{border-color:var(--aqua);color:var(--aqua);background:rgba(127,208,216,.14);text-shadow:none}</style><style>#think .both h3{color:var(--pink)}#think p.punch span+span{color:var(--ink)}</style><style>:root{--soft:var(--ink)}main .hero h1+p,main .shero h1+p{color:#b8b0d4}</style><style>#think p.punch{font:300 var(--fs-l)/1.7 Inter,sans-serif;max-width:720px;margin:16px auto 9vh}#think p.punch span+span{margin-top:0}</style><style>#think p.punch span{font:inherit}</style><style>@media(max-width:600px){nav.top b img{width:128px;height:auto}}</style><style>#think .rule h3{color:var(--pink)}</style><style>@media(min-width:901px){#think .rule b{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}}</style><style>main #map .lab,main #beyond .lab,main #studio .lab{color:var(--ink)}</style></head>
 <body>
 
 <style>
@@ -53,7 +53,7 @@ nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink
 <nav class="top" aria-label="Main">
 <b><a href="index.html" style="text-decoration:none;color:inherit"><img src="img/signature.svg" alt="Allie Huerta" width="174" height="30" style="display:block"></a></b>
 <div class="secs"><a href="index.html">← Home</a><a href="#think">How I think</a><a href="#map">Constellation</a><a href="#beyond">Beyond the lab</a><a href="#studio">Poems</a></div>
-<div class="ext"><a href="https://www.linkedin.com/in/dominguezhuerta/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.aimcolours.com" target="_blank" rel="noopener">Aim Colours</a><a href="https://starslab.app" target="_blank" rel="noopener">Stars Lab</a></div>
+<div class="ext"><a href="https://www.linkedin.com/in/dominguezhuerta/" target="_blank" rel="noopener">LinkedIn</a></div>
 </nav>
 
 <main><style>
@@ -370,7 +370,7 @@ if (skyEl) {
     }
     if (!reduce) requestAnimationFrame(sky);
   }
-  sizeSky(); addEventListener('resize', sizeSky); requestAnimationFrame(sky);
+  sizeSky(); addEventListener('resize', () => { sizeSky(); if (reduce) sky(performance.now()); }); requestAnimationFrame(sky);
 }
 document.querySelectorAll('.poem').forEach(b => b.addEventListener('click', () => {
   const p = poems[+b.dataset.p];
@@ -381,5 +381,101 @@ if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close();
 
 }
 </script>
+<style>
+nav.top a.quick{display:none;font-size:var(--fs-s);padding:7px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;color:var(--aqua)}nav.top a.quick[href="index.html"]{color:var(--pink)}
+@media(max-width:1100px){nav.top{justify-content:flex-end;gap:8px}nav.top>b{margin-right:auto}nav.top a.quick{display:block}}
+@media(max-width:420px){nav.top{padding-left:16px;padding-right:16px}nav.top b img{width:104px!important}}
+#burger{display:none;width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:none;cursor:pointer;padding:0;position:relative}
+#burger span,#burger span::before,#burger span::after{position:absolute;left:13px;width:16px;height:1.5px;background:var(--ink);content:""}
+#burger span{top:21px}#burger span::before{left:0;top:-5px}#burger span::after{left:0;top:5px}
+#burger[aria-expanded="true"] span{background:transparent}#burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}#burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+nav.top div.menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding:8px 24px 20px;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 80px);overflow:auto}
+nav.top div.menu[hidden]{display:none}
+nav.top div.menu a{display:block;padding:13px 0;font-size:var(--fs-m);color:var(--ink);border-bottom:1px solid var(--line)}
+nav.top div.menu a:last-child{border-bottom:0}nav.top div.menu a[href="index.html"]{color:var(--pink)}
+@media(max-width:1100px){#burger{display:block}}
+@media(min-width:1101px){nav.top div.menu{display:none}}
+@media(max-width:600px){nav.top .ext{margin-left:auto}}
+</style>
+<script>
+(() => {
+  const nav = document.querySelector('nav.top'), btn = document.createElement('button'), m = document.createElement('div');
+  btn.id = 'burger'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menu'); btn.innerHTML = '<span></span>';
+  m.id = 'menu'; m.className = 'menu'; m.hidden = true;
+  nav.querySelectorAll('.secs a').forEach(a => m.append(a.cloneNode(true)));
+  const back = nav.querySelector('.secs a[href="studio.html"], .secs a[href="index.html"]').cloneNode(true); back.className = 'quick'; if (back.getAttribute('href') === 'index.html') back.textContent = 'Home'; else back.textContent = 'Studio';
+  nav.append(back, btn, m);
+  const set = open => { m.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => set(m.hidden));
+  m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+})();
+</script>
+<style>
+.tdeck,.tc{display:contents}.tdots{display:none}
+@media(max-width:900px){
+#think .tdeck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px 16px}
+#think .tdeck::-webkit-scrollbar{display:none}
+#think .tc{display:flex;flex-direction:column;justify-content:center;flex:0 0 84vw;scroll-snap-align:center;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:#120e22;padding:24px 20px}
+#think .tc p{font-size:16px;line-height:1.55}
+#think .tc .row h3,#think .tc .rule h3{font-size:25px}
+#think .tc .rv{opacity:1;transform:none;transition:none}
+#think .tc .rules{display:block;margin:0}
+#think .tc .rule{border:0;background:none;padding:0;margin:0}
+#think .tc .rule+.rule{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);border-radius:0}
+#think .tc .rule b{font-size:56px;margin-bottom:10px}
+#think .tc .both{margin:0}
+#think .tc p.punch{margin:24px 0 0}
+#think .tc .row{display:block;border:0;border-radius:0;padding:0;background:none}
+#think .tc .row+.row{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+#think .tc .row h3{margin-bottom:12px}
+#think .tdots{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:32px;font-size:var(--fs-s);color:var(--aqua)}
+.tdots button{width:28px;height:28px;padding:0;background:none;border:0;display:grid;place-items:center;cursor:pointer}
+.tdots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--aqua)}
+.tdots button.on i{background:var(--aqua)}
+.tdots b{font-weight:500;margin-left:8px}
+}
+</style>
+<script>
+(() => {
+  const rules = document.querySelector('#think .rules'), both = document.querySelector('#think .both'), punch = document.querySelector('#think p.punch'), rows = [...document.querySelectorAll('#think .row')];
+  if (!rules || !both || !punch || rows.length !== 2) return;
+  const t = document.createElement('div'); t.className = 'tdeck';
+  rules.before(t);
+  [[rules], [both, punch], rows].forEach(g => { const c = document.createElement('div'); c.className = 'tc'; c.append(...g); t.append(c); });
+  const list = [...t.children], hint = document.createElement('div'), small = matchMedia('(max-width:900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hint.className = 'tdots';
+  hint.innerHTML = list.map((c, n) => '<button type="button" aria-label="Show card ' + (n + 1) + '"><i></i></button>').join('') + '<b aria-hidden="true">Swipe →</b>';
+  t.after(hint);
+  const dots = [...hint.querySelectorAll('button')];
+  const paint = () => {
+    const max = t.scrollWidth - t.clientWidth, i = max > 0 ? t.scrollLeft / max * (list.length - 1) : 0;
+    dots.forEach((d, n) => d.classList.toggle('on', n === Math.round(i)));
+    list.forEach((c, n) => { const d = Math.max(-1, Math.min(1, n - i)); c.style.transformOrigin = d > 0 ? 'left center' : d < 0 ? 'right center' : 'center'; c.style.transform = small.matches ? 'perspective(900px) rotateY(' + (-d * 24) + 'deg) scale(' + (1 - Math.abs(d) * 0.09) + ')' : ''; c.style.opacity = small.matches ? 1 - Math.abs(d) * 0.3 : ''; });
+  };
+  dots.forEach((d, n) => d.addEventListener('click', () => list[n].scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'center', block: 'nearest' })));
+  t.addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+})();
+</script>
+<style>
+@media(min-width:901px){
+#think .tdeck{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+#think .tc{display:flex;flex-direction:column;justify-content:flex-start;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:#120e22;padding:36px 30px}
+#think .tc .rv{opacity:1;transform:none;transition:none}
+#think .tc .rules{display:block;margin:0}
+#think .tc .rule{border:0;background:none;padding:0;margin:0;border-radius:0}
+#think .tc .rule+.rule{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+#think .tc .rule b{font-size:64px;margin-bottom:10px}
+#think .tc:has(.both){justify-content:center;text-align:center}#think .tc .both{margin:0;text-align:center}
+#think .tc .both h3{font-size:30px;line-height:1.15;margin-bottom:14px}
+#think .tc .both p{margin:0;max-width:none}
+#think .tc p.punch{margin:24px 0 0;text-align:center;max-width:none}
+#think .tc .row{display:block;border:0;border-radius:0;padding:0;background:none}
+#think .tc .row+.row{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+#think .tc h3{font-size:30px;margin-bottom:14px}
+#think .tc p{font-size:16px;line-height:1.6}
+}
+</style>
 </body>
 </html>
